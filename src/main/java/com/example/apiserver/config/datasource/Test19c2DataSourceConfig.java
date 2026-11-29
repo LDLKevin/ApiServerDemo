@@ -14,29 +14,29 @@ import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import com.zaxxer.hikari.HikariDataSource;
 
 /**
- * Secondary data source：my_db（DB_*_2）。
- * 寫入此資料庫的交易必須使用 {@code @Transactional(transactionManager = SecondaryDataSourceConfig.TX_MANAGER)}。
+ * TEST19C2 data source：my_db（DB_*_2）。
+ * 寫入此資料庫的交易必須使用 {@code @Transactional(transactionManager = Test19c2DataSourceConfig.TX_MANAGER)}。
  */
 @Configuration
-@MapperScan(basePackages = "com.example.apiserver.secondary.mapper", sqlSessionFactoryRef = "secondarySqlSessionFactory")
-public class SecondaryDataSourceConfig {
+@MapperScan(basePackages = "com.example.apiserver.test19c2.mapper", sqlSessionFactoryRef = "test19c2SqlSessionFactory")
+public class Test19c2DataSourceConfig {
 
-    public static final String TX_MANAGER = "secondaryTransactionManager";
+    public static final String TX_MANAGER = "test19c2TransactionManager";
 
     @Bean
-    @ConfigurationProperties("app.datasource.secondary")
-    public HikariDataSource secondaryDataSource() {
+    @ConfigurationProperties("app.datasource.test19c2")
+    public HikariDataSource test19c2DataSource() {
         return DataSourceBuilder.create().type(HikariDataSource.class).build();
     }
 
     @Bean
-    public SqlSessionFactory secondarySqlSessionFactory(@Qualifier("secondaryDataSource") DataSource dataSource)
+    public SqlSessionFactory test19c2SqlSessionFactory(@Qualifier("test19c2DataSource") DataSource dataSource)
             throws Exception {
-        return MyBatisSupport.sqlSessionFactory(dataSource, "classpath*:mapper/secondary/**/*.xml");
+        return MyBatisSupport.sqlSessionFactory(dataSource, "classpath*:mapper/test19c2/**/*.xml");
     }
 
     @Bean(TX_MANAGER)
-    public DataSourceTransactionManager secondaryTransactionManager(@Qualifier("secondaryDataSource") DataSource dataSource) {
+    public DataSourceTransactionManager test19c2TransactionManager(@Qualifier("test19c2DataSource") DataSource dataSource) {
         return new DataSourceTransactionManager(dataSource);
     }
 }

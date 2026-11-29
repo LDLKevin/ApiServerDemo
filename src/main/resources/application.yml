@@ -8,19 +8,19 @@ spring:
 # 多 data source 設定：每組直接綁定到 HikariDataSource，因此使用 jdbc-url 而非 url
 app:
   datasource:
-    primary:     # travel_planner @ 3306（由其他專案以 Flyway 管理 schema，本專案只讀）
+    eitctyn2:     # travel_planner @ 3306（由其他專案以 Flyway 管理 schema，本專案只讀）
       jdbc-url: ${DB_URL_1}
       username: ${DB_USER_1}
       password: ${DB_PASSWORD_1}
       driver-class-name: com.mysql.cj.jdbc.Driver
-      pool-name: primary-pool
+      pool-name: EITCTYN2-pool
       maximum-pool-size: 10
-    secondary:   # my_db @ 3307（schema 見 db/secondary/init.sql）
+    test19c2:   # my_db @ 3307（schema 見 db/test19c2/init.sql）
       jdbc-url: ${DB_URL_2}
       username: ${DB_USER_2}
       password: ${DB_PASSWORD_2}
       driver-class-name: com.mysql.cj.jdbc.Driver
-      pool-name: secondary-pool
+      pool-name: TEST19C2-pool
       maximum-pool-size: 10
 
 management:
@@ -34,5 +34,5 @@ management:
 
 logging:
   level:
-    com.example.apiserver.primary.mapper: debug
-    com.example.apiserver.secondary.mapper: debug
+    com.example.apiserver.eitctyn2.mapper: debug
+    com.example.apiserver.test19c2.mapper: debug

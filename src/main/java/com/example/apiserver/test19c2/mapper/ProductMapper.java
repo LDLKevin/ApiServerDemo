@@ -1,11 +1,11 @@
-package com.example.apiserver.secondary.mapper;
+package com.example.apiserver.test19c2.mapper;
 
 import java.util.List;
 import java.util.Optional;
 
 import org.apache.ibatis.annotations.Mapper;
 
-import com.example.apiserver.secondary.model.Product;
+import com.example.apiserver.test19c2.model.Product;
 
 @Mapper
 public interface ProductMapper {

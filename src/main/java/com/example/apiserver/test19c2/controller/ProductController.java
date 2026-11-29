@@ -1,4 +1,4 @@
-package com.example.apiserver.secondary.controller;
+package com.example.apiserver.test19c2.controller;
 
 import java.net.URI;
 import java.util.List;
@@ -13,9 +13,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.apiserver.secondary.model.Product;
-import com.example.apiserver.secondary.model.ProductRequest;
-import com.example.apiserver.secondary.service.ProductService;
+import com.example.apiserver.test19c2.model.Product;
+import com.example.apiserver.test19c2.model.ProductRequest;
+import com.example.apiserver.test19c2.service.ProductService;
 
 import jakarta.validation.Valid;
 

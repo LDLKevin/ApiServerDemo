@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.example.apiserver.secondary.mapper.ProductMapper">
+<mapper namespace="com.example.apiserver.test19c2.mapper.ProductMapper">
 
     <sql id="columns">id, sku, name, price, stock, created_at, updated_at</sql>
 
-    <select id="findAll" resultType="com.example.apiserver.secondary.model.Product">
+    <select id="findAll" resultType="com.example.apiserver.test19c2.model.Product">
         SELECT <include refid="columns"/> FROM products ORDER BY id
     </select>
 
-    <select id="findById" resultType="com.example.apiserver.secondary.model.Product">
+    <select id="findById" resultType="com.example.apiserver.test19c2.model.Product">
         SELECT <include refid="columns"/> FROM products WHERE id = #{id}
     </select>
 

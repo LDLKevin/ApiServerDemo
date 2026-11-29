@@ -1,4 +1,4 @@
-package com.example.apiserver.primary.model;
+package com.example.apiserver.eitctyn2.model;
 
 import java.time.LocalDate;
 

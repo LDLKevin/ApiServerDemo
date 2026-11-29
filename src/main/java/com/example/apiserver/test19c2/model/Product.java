@@ -1,4 +1,4 @@
-package com.example.apiserver.secondary.model;
+package com.example.apiserver.test19c2.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

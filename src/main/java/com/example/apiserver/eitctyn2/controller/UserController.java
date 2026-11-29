@@ -1,4 +1,4 @@
-package com.example.apiserver.primary.controller;
+package com.example.apiserver.eitctyn2.controller;
 
 import java.util.List;
 
@@ -8,10 +8,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.apiserver.common.NotFoundException;
-import com.example.apiserver.primary.mapper.TripMapper;
-import com.example.apiserver.primary.mapper.UserMapper;
-import com.example.apiserver.primary.model.Trip;
-import com.example.apiserver.primary.model.User;
+import com.example.apiserver.eitctyn2.mapper.TripMapper;
+import com.example.apiserver.eitctyn2.mapper.UserMapper;
+import com.example.apiserver.eitctyn2.model.Trip;
+import com.example.apiserver.eitctyn2.model.User;
 
 /** travel_planner 的唯讀 API。 */
 @RestController
