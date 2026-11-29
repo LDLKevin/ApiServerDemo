@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.apiserver.primary.mapper.TripMapper">
+
+    <select id="findByCreatedBy" resultType="com.example.apiserver.primary.model.Trip">
+        SELECT id, name, start_date, end_date, region, main_currency, home_currency, created_by
+        FROM trips
+        WHERE created_by = #{userId}
+        ORDER BY start_date
+    </select>
+</mapper>
