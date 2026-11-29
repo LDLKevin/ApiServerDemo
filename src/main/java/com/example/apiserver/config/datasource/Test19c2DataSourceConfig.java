@@ -14,7 +14,7 @@ import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import com.zaxxer.hikari.HikariDataSource;
 
 /**
- * TEST19C2 data source：my_db（DB_*_2）。
+ * TEST19C2 data source（Oracle，DB_*_2）。
  * 寫入此資料庫的交易必須使用 {@code @Transactional(transactionManager = Test19c2DataSourceConfig.TX_MANAGER)}。
  */
 @Configuration

@@ -3,25 +3,28 @@ spring:
     name: api-server
   config:
     # 從專案根目錄的 .env 載入 DB_URL_n / DB_USER_n / DB_PASSWORD_n（以工作目錄為基準）
+    # 範本見 .env.example
     import: optional:file:.env[.properties]
 
 # 多 data source 設定：每組直接綁定到 HikariDataSource，因此使用 jdbc-url 而非 url
 app:
   datasource:
-    eitctyn2:     # travel_planner @ 3306（由其他專案以 Flyway 管理 schema，本專案只讀）
+    eitctyn2:     # Oracle SID EITCTYN2（主要 data source）
       jdbc-url: ${DB_URL_1}
       username: ${DB_USER_1}
       password: ${DB_PASSWORD_1}
-      driver-class-name: com.mysql.cj.jdbc.Driver
+      driver-class-name: oracle.jdbc.OracleDriver
       pool-name: EITCTYN2-pool
       maximum-pool-size: 10
-    test19c2:   # my_db @ 3307（schema 見 db/test19c2/init.sql）
+      connection-timeout: 30000
+    test19c2:     # Oracle SID TEST19C2（範例資料表見 db/test19c2/init.sql）
       jdbc-url: ${DB_URL_2}
       username: ${DB_USER_2}
       password: ${DB_PASSWORD_2}
-      driver-class-name: com.mysql.cj.jdbc.Driver
+      driver-class-name: oracle.jdbc.OracleDriver
       pool-name: TEST19C2-pool
       maximum-pool-size: 10
+      connection-timeout: 30000
 
 management:
   endpoints:
@@ -33,6 +36,15 @@ management:
       show-details: always
 
 logging:
+  file:
+    # log 輸出資料夾，檔名為 spring.log（console 仍會同時輸出）
+    # 在 .env 設定 LOG_PATH；未設定時寫到工作目錄下的 logs/
+    path: ${LOG_PATH:./logs}
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB     # 單檔超過即輪替，舊檔壓縮為 spring.log.yyyy-MM-dd.N.gz
+      max-history: 30         # 保留天數
+      total-size-cap: 1GB     # 所有 log 檔總量上限，超過時刪最舊的
   level:
     com.example.apiserver.eitctyn2.mapper: debug
     com.example.apiserver.test19c2.mapper: debug

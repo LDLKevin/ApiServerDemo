@@ -13,7 +13,7 @@ import com.example.apiserver.eitctyn2.mapper.UserMapper;
 import com.example.apiserver.eitctyn2.model.Trip;
 import com.example.apiserver.eitctyn2.model.User;
 
-/** travel_planner 的唯讀 API。 */
+/** EITCTYN2 唯讀 API 範例（USERS / TRIPS 是沿用自家用 MySQL 的範例表，請換成公司實際的表）。 */
 @RestController
 @RequestMapping("/api/travel/users")
 public class UserController {

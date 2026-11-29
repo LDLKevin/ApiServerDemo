@@ -10,7 +10,7 @@ import com.example.apiserver.config.datasource.Test19c2DataSourceConfig;
 import com.example.apiserver.test19c2.mapper.ProductMapper;
 import com.example.apiserver.test19c2.model.Product;
 
-/** my_db 的交易一律指定 TEST19C2 的 transaction manager。 */
+/** TEST19C2 的交易一律指定 TEST19C2 的 transaction manager。 */
 @Service
 @Transactional(transactionManager = Test19c2DataSourceConfig.TX_MANAGER, readOnly = true)
 public class ProductService {

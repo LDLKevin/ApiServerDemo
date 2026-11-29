@@ -15,7 +15,7 @@ import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import com.zaxxer.hikari.HikariDataSource;
 
 /**
- * EITCTYN2 data source：travel_planner（DB_*_1）。
+ * EITCTYN2 data source（Oracle，DB_*_1）。
  * 所有 bean 都標記 {@link Primary}，未指定 qualifier 的注入與 {@code @Transactional} 都會落在這裡。
  */
 @Configuration
