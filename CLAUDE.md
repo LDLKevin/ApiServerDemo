@@ -47,6 +47,6 @@ curl localhost:8080/actuator/health                          # 兩個 data sourc
 
 ## 程式碼慣例
 
-- 依資料庫分頂層 package（`primary/`、`secondary/`），底下再分 `mapper/`、`model/`、`service/`、`web/`。共用元件放 `common/`。
+- 依資料庫分頂層 package（`primary/`、`secondary/`），底下再分 `mapper/`、`model/`、`service/`、`controller/`。共用元件放 `common/`。
 - 錯誤回應統一用 `ProblemDetail`（`common/GlobalExceptionHandler`）：找不到資料丟 `NotFoundException` 回 404；unique key 衝突（`DuplicateKeyException`）回 409。
 - 唯讀查詢的 DTO 用 Java `record`（MyBatis 透過建構子對應，欄位順序要和 SELECT 的欄位順序一致）。需要 `useGeneratedKeys` 回填 id 的 model 用可變的 JavaBean（例如 `Product`）。

@@ -1,4 +1,4 @@
-package com.example.apiserver.primary.web;
+package com.example.apiserver.primary.controller;
 
 import java.util.List;
 

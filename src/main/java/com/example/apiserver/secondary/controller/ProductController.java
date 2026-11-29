@@ -1,4 +1,4 @@
-package com.example.apiserver.secondary.web;
+package com.example.apiserver.secondary.controller;
 
 import java.net.URI;
 import java.util.List;
